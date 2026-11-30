@@ -3,4 +3,10 @@ import BaseLayout from './BaseLayout.astro';
 interface Props { title?: string; description?: string; structuredData?: Record<string, unknown> }
 const { title, description, structuredData } = Astro.props;
 ---
-<BaseLayout title={title} description={description} structuredData={structuredData}><main id="main" class="terminal-main"><slot /></main></BaseLayout>
+<BaseLayout title={title} description={description} structuredData={structuredData} home>
+  <main id="main" class="terminal-main" tabindex="-1"><slot /></main>
+</BaseLayout>
+
+<script>
+  import '../scripts/home-navigation';
+</script>

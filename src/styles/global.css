@@ -407,9 +407,9 @@ terminal-reveal[data-terminal-state="revealing"] [data-terminal-body] {transitio
 .body-copy {line-height:1.8}.terminal-main section {margin-bottom:80px}
 summary {cursor:pointer;color:var(--color-subtext);font:13px var(--font-heading);padding:12px 0}
 details[open] summary {color:var(--color-accent)}
-.latest-writing {margin-top:64px}.file-row {border-radius:0!important;border-bottom:1px solid #2b3a30;padding:24px 0}
+.file-row {border-radius:0!important;border-bottom:1px solid #2b3a30;padding:24px 0}
 .contact-section {padding:56px 0;border-top:1px solid #2b3a30}.contact-section h2 {font-size:clamp(32px,5vw,56px);margin-bottom:24px}.contact-email {font-size:clamp(15px,2.5vw,28px);overflow-wrap:anywhere}
-body>footer {max-width:1280px;margin:auto;padding:24px 32px 110px;border-top:1px solid #2b3a30;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.site-footer {max-width:1280px;margin:auto;padding:24px 32px 110px;border-top:1px solid #2b3a30;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .archive-main {padding-top:48px}.archive-main h1 {font-weight:400}.prose-blog {font-family:var(--font-sans);font-size:17px;line-height:1.85}
 .archive-main table td,.archive-main table th {border-bottom:1px solid #2b3a30;padding-top:24px;padding-bottom:24px}
 command-palette dialog {position:fixed;inset:12vh 0 auto;margin:auto;width:600px;max-width:calc(100vw - 32px);max-height:75dvh;padding:0;border:1px solid #53634f;border-radius:4px;background:#121b16;color:var(--color-maintext);box-shadow:0 24px 80px #0008;overflow:auto}
@@ -458,3 +458,55 @@ command-palette [data-empty] {padding:24px}
 .archive-link:hover { border-bottom-color:var(--color-accent); }
 .archive-link > span { min-width:0; overflow-wrap:anywhere; }
 .blog-toolbar > nav:first-child { flex:1; min-width:0; }
+
+
+/* The home viewport scrolls only when its current content needs the space. */
+body:has([data-home-active]) {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+body:has([data-home-active]) > .terminal-header {
+  flex: none;
+  width: 100%;
+  margin-block: 0;
+}
+[data-home-active] {
+  --home-section-padding: clamp(24px, 5dvh, 56px);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  scroll-padding-block-start: var(--home-section-padding);
+}
+[data-home-active][data-home-scroll-locked] {
+  overflow-y: hidden;
+  touch-action: pan-x pinch-zoom;
+}
+[data-home-active] > .terminal-main {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  width: 100%;
+  padding-block: var(--home-section-padding);
+}
+[data-home-active] > .terminal-main > section {
+  margin-block: 0;
+  scroll-margin-top: 0;
+}
+[data-home-active] > .terminal-main > :is(.portfolio-hero, .contact-section) {
+  margin-block: auto;
+  padding-block: 0;
+  border-top: 0;
+}
+[data-home-active] > .site-footer {
+  width: 100%;
+}
+#latest-writing {
+  display: block;
+}

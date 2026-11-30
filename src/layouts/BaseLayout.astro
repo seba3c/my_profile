@@ -17,6 +17,7 @@ interface Props {
   alternates?: { hreflang: string; href: string }[];
   noindex?: boolean;
   ogType?: 'website' | 'article';
+  home?: boolean;
   structuredData?: Record<string, unknown>;
 }
 
@@ -29,6 +30,7 @@ const {
   noindex = false,
   ogType = 'website',
   structuredData,
+  home = false,
 } = Astro.props;
 const canonical = canonicalUrl ?? new URL(Astro.url.pathname, Astro.site).href;
 const profileImage = new URL(site.hero.avatarSrc, Astro.site).href;
@@ -149,10 +151,14 @@ const defaultTheme = `${baseTheme}-dark`;
   </head>
   <body class="min-h-screen bg-background text-maintext antialiased selection:bg-accent/30 selection:text-background">
     <a class="skip-link" href="#main">Skip to content</a>
-    <TerminalHeader />
-    <slot />
-    <Footer />
-    <CommandPalette />
+    <TerminalHeader home={home} />
+    {home ? (
+      <div data-home-viewport>
+        <slot />
+        <Footer />
+      </div>
+    ) : <><slot /><Footer /></>}
+    <CommandPalette home={home} />
     <FloatingChatbot chatbot={site.chatbot} />
   </body>
 </html>
