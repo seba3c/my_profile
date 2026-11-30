@@ -1,5 +1,6 @@
 ---
 import Breadcrumb from '../components/Breadcrumb.astro';
+import { writingAnchor } from '@data/nav';
 import ArchiveLayout from './ArchiveLayout.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import BlogMiniHeader from '../components/BlogMiniHeader.astro';
@@ -65,7 +66,7 @@ const alternates = [
 >
   <div class="blog-toolbar mb-8">
     <Breadcrumb label={strings.breadcrumbLabel} items={[
-      { label: '~', href: resolveNavHref('#latest-writing'), accessibleLabel: strings.backToWriting },
+      { label: '~', href: resolveNavHref(writingAnchor), accessibleLabel: strings.backToWriting },
       { label: 'blog', href: resolveNavHref(`${basePath}/`), accessibleLabel: strings.backToBlog },
       { label: post.slug },
     ]} />

@@ -285,6 +285,7 @@ export const site = {
   archiveNavigation: {
     projects: 'View Full Project Archive',
     certifications: 'View Full Certification Archive',
+    blog: 'View Full Blog Archive',
     backToProjects: 'Return to featured projects',
     backToCertifications: 'Return to certifications',
   },

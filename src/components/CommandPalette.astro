@@ -2,12 +2,15 @@
 import { site } from '@data/site';
 import { navLinks } from '@data/nav';
 import { resolveNavHref } from '../lib/nav';
-interface Props { [key: string]: never }
-const componentProps: Props = Astro.props;
-void componentProps;
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const links = navLinks.map(link => ({
+  label: link.label,
+  href: home && 'homeHref' in link ? link.homeHref : link.href,
+}));
 const ui = site.ui.en;
 const actions = [
- ...navLinks.map(n => ({ label: n.label, href: resolveNavHref(n.href), blog: n.href === '/blog', aliases: n.href })),
+ ...links.map(n => ({ label: n.label, href: resolveNavHref(n.href), blog: n.href === '/blog', aliases: n.href })),
  { label: ui.allProjects, href: resolveNavHref('/projects'), aliases: 'archive work' },
  { label: ui.allCredentials, href: resolveNavHref('/certifications'), aliases: 'certifications certificates' },
  { label: ui.resume, href: site.contact.resume, aliases: 'cv resume download' },
