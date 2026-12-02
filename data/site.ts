@@ -360,7 +360,7 @@ export const site = {
   ] as EventArchiveEntry[],
   certifications: [
     {
-      name: 'AI Engineer Agentic Track: The Complete Agent & MCP',
+      name: 'AI Engineer Agentic Track: The Complete Agent & MCP Course',
       issuer: 'Udemy',
       date: 'Dec 2026',
       credentialId: 'UC-51173809-4496-4076-82c3-3611fa227716',
