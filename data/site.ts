@@ -360,9 +360,16 @@ export const site = {
   ] as EventArchiveEntry[],
   certifications: [
     {
+      name: 'AI Engineer Agentic Track: The Complete Agent & MCP',
+      issuer: 'Udemy',
+      date: 'Dec 2026',
+      credentialId: 'UC-51173809-4496-4076-82c3-3611fa227716',
+      credentialLink: 'https://www.udemy.com/certificate/UC-51173809-4496-4076-82c3-3611fa227716/',
+    },
+    {
       name: 'AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents',
       issuer: 'Udemy',
-      date: 'Oct 2006',
+      date: 'Oct 2026',
       credentialId: 'UC-8e03660a-5a18-486f-a625-ec224c73f019',
       credentialLink: 'https://www.udemy.com/certificate/UC-8e03660a-5a18-486f-a625-ec224c73f019/',
     },
